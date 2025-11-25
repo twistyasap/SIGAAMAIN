@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Postulación de Alumnos - SIGAA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+     <link rel="icon" type="image/png" href="img/gengi.ico">
+    
+    <style>
+        /* --- ESTILOS ESPECÍFICOS PARA POSTULACIÓN (Incrustados) --- */
+        /* Heredan las variables del styles.css original para mantener coherencia */
+
+        /* Layout de la tarjeta para permitir 2 columnas */
+        .gestion {
+            padding: 2rem;
+            width: 100%;
+        }
+
+        .gestion__grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr; /* Formulario más angosto, tabla más ancha */
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        /* Títulos de sección */
+        .crud__title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Estilos del Formulario (Mapeado a tu diseño original) */
+        .crud__form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: var(--border-radius-medium);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* Sombra sutil interna */
+            border: 1px solid #f3f4f6;
+        }
+
+        .crud__group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .crud__label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-secondary-text);
+            margin-bottom: 0.4rem;
+        }
+
+        /* Inputs idénticos a tu Login */
+        .crud__input {
+            padding: 0.8rem 1rem;
+            border-radius: var(--border-radius-medium);
+            border: 1px solid #e5e7eb;
+            font-size: 0.95rem;
+            outline: none;
+            background: var(--color-background-light);
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            transition: all var(--transition-speed);
+        }
+
+        .crud__input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+            background: #fff;
+        }
+
+        textarea.crud__input {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Botones (Mapeado a .auth__button) */
+        .crud__actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.2rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: var(--border-radius-medium);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex: 1;
+            text-align: center;
+            border: none;
+        }
+
+        .btn--primary {
+            background: var(--color-primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(30, 64, 175, 0.2);
+        }
+
+        .btn--primary:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn--secondary {
+            background: #fff;
+            color: var(--color-secondary-text);
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn--secondary:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+            color: var(--color-text);
+        }
+
+        /* Botones de acción en tabla */
+        .btn--edit, .btn--delete {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            border: none;
+            color: white;
+            margin-right: 5px;
+        }
+        .btn--edit { background-color: #f59e0b; } /* Ambar */
+        .btn--edit:hover { background-color: #d97706; }
+        
+        .btn--delete { background-color: var(--color-danger); }
+        .btn--delete:hover { background-color: #dc2626; }
+
+        /* Tabla Estilizada */
+        .crud__table-wrapper {
+            overflow-x: auto;
+            background: #fff;
+            border-radius: var(--border-radius-medium);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #f3f4f6;
+        }
+
+        .crud__table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .crud__table th {
+            background: var(--color-background-light);
+            color: var(--color-secondary-text);
+            font-weight: 600;
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .crud__table td {
+            padding: 1rem;
+            border-bottom: 1px solid #f3f4f6;
+            color: var(--color-text);
+        }
+
+        .crud__table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-empty {
+            padding: 2rem;
+            text-align: center;
+            color: var(--color-secondary-text);
+        }
+
+        /* Mensajes de feedback */
+        .auth__message {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+            min-height: 1.2em;
+        }
+        .auth__message--ok { color: #10b981; }
+        .auth__message--error { color: var(--color-danger); }
+
+        /* Responsividad: En celular pasa a 1 sola columna */
+        @media (max-width: 900px) {
+            .gestion__grid {
+                grid-template-columns: 1fr;
+            }
+            .auth__card--gestion {
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="auth">
+        <section class="auth__card auth__card--gestion" aria-labelledby="titulo-postulacion">
+            
+            <header class="auth__header auth__header--gestion-center">
+                <h1 id="titulo-postulacion" class="auth__title">Postulación a Carreras</h1>
+                <p class="auth__subtitle">
+                    Ingresa tus datos personales y académicos para postular a una carrera técnica.
+                </p>
+            </header>
+
+            <section class="gestion">
+                <div class="gestion__grid">
+                    
+                    <section class="crud">
+                        <h2 class="crud__title">Datos del postulante</h2>
+
+                        <form id="form-postulacion" class="crud__form">
+                            <div class="crud__group">
+                                <label for="post-rut" class="crud__label">RUT</label>
+                                <input type="text" id="post-rut" class="crud__input" placeholder="11.111.111-1" autocomplete="off" />
+                            </div>
+
+                            <div class="crud__group">
+                                <label for="post-nombre" class="crud__label">Nombre completo</label>
+                                <input type="text" id="post-nombre" class="crud__input" placeholder="Ej: Juan Pérez" autocomplete="off" />
+                            </div>
+
+                            <div class="crud__group">
+                                <label for="post-email" class="crud__label">Correo electrónico</label>
+                                <input type="email" id="post-email" class="crud__input" placeholder="correo@ejemplo.com" autocomplete="off" />
+                            </div>
+
+                            <div class="crud__group">
+                                <label for="post-telefono" class="crud__label">Teléfono</label>
+                                <input type="tel" id="post-telefono" class="crud__input" placeholder="+56 9 1234 5678" autocomplete="off" />
+                            </div>
+
+                            <div class="crud__group">
+                                <label for="post-carrera" class="crud__label">Carrera a postular</label>
+                                <select id="post-carrera" class="crud__input">
+                                    <option value="">Selecciona una carrera</option>
+                                    <option value="Técnico en Enfermería">Técnico en Enfermería</option>
+                                    <option value="Técnico en Educación Parvularia">Técnico en Educación Parvularia</option>
+                                    <option value="Técnico en Administración">Técnico en Administración</option>
+                                </select>
+                            </div>
+
+                            <div class="crud__group">
+                                <label for="post-jornada" class="crud__label">Jornada</label>
+                                <select id="post-jornada" class="crud__input">
+                                    <option value="">Selecciona jornada</option>
+                                    <option value="Diurna">Diurna</option>
+                                    <option value="Vespertina">Vespertina</option>
+                                </select>
+                            </div>
+
+                            <div class="crud__group">
+                                <label for="post-comentarios" class="crud__label">Comentarios (Opcional)</label>
+                                <textarea id="post-comentarios" class="crud__input" rows="3" placeholder="Información extra..."></textarea>
+                            </div>
+
+                            <div class="crud__actions">
+                                <button type="submit" id="btn-postular" class="btn btn--primary">Enviar</button>
+                                <button type="reset" class="btn btn--secondary">Limpiar</button>
+                            </div>
+                        </form>
+
+                        <p id="postulacion-message" class="auth__message" aria-live="polite"></p>
+                    </section>
+
+                    <section class="crud crud--table">
+                        <h2 class="crud__title">Mis Postulaciones</h2>
+
+                        <div class="crud__table-wrapper">
+                            <table id="tabla-postulaciones" class="crud__table">
+                                <thead>
+                                    <tr>
+                                        <th>RUT</th>
+                                        <th>Nombre</th>
+                                        <th>Carrera</th>
+                                        <th>Jornada</th>
+                                        <th>Fecha</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    </tbody>
+                            </table>
+                            <p id="tabla-postulaciones-vacia" class="table-empty">
+                                No has enviado ninguna postulación aún.
+                            </p>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <footer class="auth__footer auth__footer--gestion">
+                <small>SIGAA 2024 · Módulo de Admisiones</small>
+            </footer>
+        </section>
+    </main>
+
+    <script src="js/postulacion.js"></script>
+</body>
+</html>

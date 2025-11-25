@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Gestión de Estudiantes - SIGAA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+     <link rel="icon" type="image/png" href="img/gengi.ico">
+    
+    <style>
+        /* Estilos locales para posicionar el botón arriba a la derecha */
+        .header-flex {
+            display: flex;
+            justify-content: space-between; /* Separa título y botón */
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Estilo del botón "Ver Postulaciones" */
+        .btn-postulaciones {
+            background-color: #eff6ff; /* Azul muy suave */
+            color: #1e40af; /* Azul corporativo */
+            border: 1px solid #bfdbfe;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.8rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-postulaciones:hover {
+            background-color: #dbeafe;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* En móviles, que se ponga uno debajo del otro */
+        @media (max-width: 600px) {
+            .header-flex {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="auth">
+        <section class="auth__card auth__card--gestion" aria-labelledby="titulo-estudiantes">
+            
+            <header class="auth__header auth__header--gestion-center">
+                <div class="header-flex">
+                    <div class="header-text">
+                        <h1 id="titulo-estudiantes" class="auth__title">Gestión de Estudiantes</h1>
+                        <p class="auth__subtitle">
+                            CRUD básico: agregar, editar y eliminar estudiantes del SIGAA.
+                        </p>
+                    </div>
+
+                    <a href="admin_postulaciones.html" class="btn-postulaciones">
+                        📩 Ver Postulaciones
+                    </a>
+                </div>
+            </header>
+
+            <div class="gestion__form-container">
+                <h2 class="form__title">Datos del Estudiante</h2>
+                
+                <form id="form-estudiante" class="auth__form auth__form--gestion">
+                    <div class="auth__field">
+                        <label for="rut">RUT</label>
+                        <input
+                            type="text"
+                            id="rut"
+                            name="rut"
+                            placeholder="12.345.678-9"
+                            required
+                        />
+                    </div>
+
+                    <div class="auth__field">
+                        <label for="nombre">Nombre completo</label>
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            placeholder="Nombre Apellido"
+                            required
+                        />
+                    </div>
+
+                    <div class="auth__field">
+                        <label for="carrera">Carrera</label>
+                        <input
+                            type="text"
+                            id="carrera"
+                            name="carrera"
+                            placeholder="Técnico en..."
+                            required
+                        />
+                    </div>
+
+                    <div class="auth__field">
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado">
+                            <option value="Regular">Regular</option>
+                            <option value="Condicional">Condicional</option>
+                            <option value="Egresado">Egresado</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" id="btn-guardar" class="auth__button auth__button--form-action">
+                        Agregar estudiante
+                    </button>
+                    
+                    <p id="crud-message" class="auth__message auth__message--full-width" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <section class="table-section">
+                <h2 class="table-title">Listado de estudiantes</h2>
+
+                <div class="table-container">
+                    <table id="tabla-estudiantes">
+                        <thead>
+                            <tr>
+                                <th>RUT</th>
+                                <th>Nombre</th>
+                                <th>Carrera</th>
+                                <th>Estado</th>
+                                <th>Asistencia</th>
+                                <th>Notas</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                    <p id="tabla-vacia" class="table-empty">
+                        No hay estudiantes registrados. Agrega el primero con el formulario.
+                    </p>
+                </div>
+            </section>
+
+            <footer class="auth__footer auth__footer--gestion">
+                <small>Prototipo SIGAA · Datos almacenados solo en memoria (sin Firebase todavía).</small>
+            </footer>
+        </section>
+    </main>
+
+    <script src="js/estudiantes.js"></script>
+</body>
+</html>

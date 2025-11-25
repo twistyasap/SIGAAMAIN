@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenido a Crecer Más</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+     <link rel="icon" type="image/png" href="img/gengi.ico">
+    
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* 🔥 Aquí pones tu imagen PNG de fondo */
+            background-image: url("img/job.gif"); /* cambia por tu archivo */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            /* Degradado suave encima (Opcional, puedes quitarlo si quieres) */
+            background-color: #2d7dd2;
+            background-blend-mode: overlay;
+        }
+
+        .welcome-container {
+            text-align: center;
+            color: white;
+            width: 100%;
+            max-width: 700px;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* 🔥 Botón totalmente pegado arriba a la derecha */
+        .btn-top {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+
+            padding: 10px 20px;
+            background: #ffffff;
+            color: #2d7dd2;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            transition: 0.2s ease;
+            font-size: 14px;
+        }
+
+        .btn-top:hover {
+            background: #e9e9e9;
+            transform: scale(1.05);
+        }
+
+        .title {
+            font-size: 50px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .btn-big {
+            padding: 22px 48px;
+            font-size: 30px;
+            font-weight: 700;
+            background: #ffffff;
+            color: #2d7dd2;
+            border-radius: 14px;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: 0.25s ease;
+        }
+
+        .btn-big:hover {
+            background: #f2f2f2;
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="welcome-container">
+
+        <!-- Botón superior -->
+        <a class="btn-top" href="index.html">Administración</a>
+
+        <h1 class="title">Bienvenido a Crecer Más</h1>
+
+        <!-- Botón central -->
+        <a class="btn-big" href="postulacion.html">ADMISIONES</a>
+
+    </div>
+</body>
+</html>

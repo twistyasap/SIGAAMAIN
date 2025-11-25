@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bandeja de Postulaciones - SIGAA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+     <link rel="icon" type="image/png" href="img/gengi.ico">
+</head>
+<body>
+    <main class="auth">
+        <section class="auth__card auth__card--gestion" aria-labelledby="titulo-bandeja">
+            
+            <header class="header-flex">
+                <div class="header-info">
+                    <h1 id="titulo-bandeja">
+                        Bandeja de Entrada
+                        <span id="contador-solicitudes" class="badge">0</span>
+                    </h1>
+                    <p>Revisión y gestión de postulaciones pendientes.</p>
+                </div>
+                <a href="estudiantes.html" class="btn-back">
+                    ← Volver a Administración
+                </a>
+            </header>
+
+            <section class="gestion">
+                <div class="table-wrapper">
+                    <table class="table-review" id="tabla-revision">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>RUT</th>
+                                <th>Nombre</th>
+                                <th>Carrera Solicitada</th>
+                                <th>Contacto</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-revision">
+                            </tbody>
+                    </table>
+
+                    <div id="mensaje-vacio" class="empty-state" style="display:none;">
+                        <p>🎉 No hay postulaciones pendientes por revisar.</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="auth__footer auth__footer--gestion">
+                <small>Sistema de Admisión SIGAA · Las solicitudes aceptadas se transfieren automáticamente.</small>
+            </footer>
+        </section>
+    </main>
+
+    <div id="modal-confirmacion" class="modal-overlay">
+        <div class="modal-card">
+            <div id="modal-icon-container" class="modal-icon-circle">
+                </div>
+            
+            <h3 class="modal-title">Confirmar</h3>
+            <p id="modal-mensaje" class="modal-text">Mensaje de confirmación</p>
+            
+            <div class="modal-actions">
+                <button id="btn-cancelar-modal" class="btn btn--secondary">Cancelar</button>
+                <button id="btn-confirmar-modal" class="btn btn--primary">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin_postulaciones.js"></script>
+</body>
+</html>

@@ -1,0 +1,492 @@
+/* ========================================= */
+/* 1. VARIABLES GLOBALES Y RESET             */
+/* ========================================= */
+:root {
+    /* Paleta de Colores (Azul Corporativo) */
+    --color-primary: #1e40af;       /* Índigo oscuro */
+    --color-primary-dark: #1e3a8a;  /* Hover */
+    --color-secondary-button: #e0f2fe; 
+    --color-secondary-button-text: #3b82f6; 
+    
+    /* Colores Funcionales */
+    --color-text: #1f2937;          /* Texto principal */
+    --color-secondary-text: #6b7280;/* Texto secundario */
+    --color-background-light: #f3f4f6;
+    --color-background-card: #ffffff;
+    --color-danger: #ef4444;        /* Rojo */
+    --color-success: #10b981;       /* Verde */
+    --color-success-bg: #dcfce7;
+    --color-danger-bg: #fee2e2;
+
+    /* Gradiente de Fondo */
+    --gradient-background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    
+    /* Layout & Efectos */
+    --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.08); 
+    --border-radius-large: 1.5rem; 
+    --border-radius-medium: 0.8rem; 
+    --transition-speed: 0.3s;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--gradient-background);
+    color: var(--color-text);
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    min-height: 100vh; 
+    padding: 1rem; 
+}
+
+/* ========================================= */
+/* 2. CONTENEDORES Y TARJETAS (LAYOUT)       */
+/* ========================================= */
+.auth {
+    width: 100%;
+}
+
+/* Tarjeta Base (Login) */
+.auth__card {
+    max-width: 900px;
+    height: auto;
+    background: var(--color-background-card);
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--shadow-card);
+    overflow: hidden; 
+    display: grid;
+    grid-template-columns: 1fr 1.2fr; /* Imagen | Formulario */
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Tarjeta de Gestión (Ancha y Alta) */
+.auth__card--gestion {
+    max-width: 1400px;
+    width: 95%;
+    min-height: 85vh; /* ALTURA MÍNIMA: Evita que se vea aplastado */
+    display: flex;
+    flex-direction: column;
+    padding: 3rem;    /* ESPACIO INTERNO: Para que respire */
+    grid-template-columns: 1fr; /* Reset del grid del login */
+}
+
+/* Layout de 2 columnas para Postulación Alumno */
+.gestion__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Formulario | Tabla */
+    gap: 3rem;
+    align-items: start;
+    margin-top: 2rem;
+}
+
+/* ========================================= */
+/* 3. ENCABEZADOS Y HEADER FLEX              */
+/* ========================================= */
+.auth__header {
+    margin-bottom: 2rem;
+    text-align: left; 
+}
+
+/* Utilidad Flex para Título a la Izq y Botón a la Der */
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--color-background-light);
+}
+
+.auth__title {
+    font-size: 2rem; 
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 0.5rem 0;
+}
+
+.auth__subtitle {
+    font-size: 0.95rem;
+    color: var(--color-secondary-text);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Badge de notificación (Contador rojo) */
+.badge {
+    background-color: var(--color-danger);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+/* ========================================= */
+/* 4. FORMULARIOS E INPUTS                   */
+/* ========================================= */
+.auth__form-content {
+    padding: 3rem; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    width: 100%;
+}
+
+.auth__form, .crud__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+}
+
+/* Grid para formulario de gestión (4 columnas) */
+.auth__form--gestion {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.auth__field, .crud__group {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth__field label, .crud__label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-secondary-text); 
+    margin-bottom: 0.4rem;
+}
+
+/* Estilo unificado de Inputs */
+.auth__field input, .auth__field select,
+.crud__input {
+    padding: 0.9rem 1rem;
+    border-radius: var(--border-radius-medium);
+    border: 1px solid #e5e7eb; 
+    font-size: 1rem;
+    outline: none;
+    background: var(--color-background-light); 
+    width: 100%;
+    transition: all var(--transition-speed);
+    font-family: inherit;
+}
+
+.auth__field input:focus, .auth__field select:focus,
+.crud__input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15); 
+    background: var(--color-background-card);
+}
+
+textarea.crud__input {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.auth__error {
+    font-size: 0.75rem;
+    color: var(--color-danger);
+    min-height: 1rem;
+    margin-top: 0.2rem;
+}
+
+/* ========================================= */
+/* 5. BOTONES                                */
+/* ========================================= */
+.auth__button, .btn {
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--border-radius-medium);
+    transition: all var(--transition-speed);
+    box-shadow: 0 4px 10px rgba(30, 64, 175, 0.2);
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.auth__button:hover, .btn:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(30, 64, 175, 0.3);
+}
+
+/* Botón especial para formulario de gestión */
+.auth__button--form-action {
+    grid-column: 4; 
+    align-self: end; 
+    height: 52px; /* Altura fija para alinearse con los inputs */
+    margin: 0;
+}
+
+/* Botones de Navegación (Volver, Ir a...) */
+.btn-back, .btn-postulaciones {
+    background-color: var(--color-secondary-button);
+    color: var(--color-primary);
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--border-radius-medium);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: 0.2s;
+    border: 1px solid #bfdbfe;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: none;
+}
+
+.btn-back:hover, .btn-postulaciones:hover {
+    background-color: #dbeafe;
+    transform: translateY(-2px);
+}
+
+/* Botones de Icono (Tabla) */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-icon {
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 1.1rem;
+}
+
+.btn-accept { background-color: var(--color-success-bg); color: #166534; }
+.btn-reject { background-color: var(--color-danger-bg); color: #991b1b; }
+.btn-edit   { background-color: #fef3c7; color: #b45309; }
+.btn-delete { background-color: var(--color-danger-bg); color: #991b1b; }
+
+.btn-icon:hover { transform: scale(1.1); }
+
+/* ========================================= */
+/* 6. TABLAS Y LISTADOS                      */
+/* ========================================= */
+.gestion {
+    flex-grow: 1; /* Empuja el footer hacia abajo */
+    width: 100%;
+}
+
+.table-section, .crud__table-wrapper, .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border-radius: var(--border-radius-medium);
+    border: 1px solid #e5e7eb;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+th {
+    background-color: var(--color-background-light);
+    color: var(--color-secondary-text);
+    padding: 1.2rem 1.5rem; /* ESPACIADO GENEROSO */
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+td {
+    padding: 1.2rem 1.5rem; /* ESPACIADO GENEROSO */
+    border-bottom: 1px solid #f3f4f6;
+    color: var(--color-text);
+    vertical-align: middle;
+}
+
+.table-empty, .empty-state {
+    padding: 4rem;
+    text-align: center;
+    color: var(--color-secondary-text);
+    font-style: italic;
+}
+
+/* ========================================= */
+/* 7. ESTILOS ESPECÍFICOS (IMAGEN LOGIN)     */
+/* ========================================= */
+.auth__image-placeholder {
+    padding: 0;
+    background-color: #cbd5e1;
+    overflow: hidden;
+    position: relative;
+}
+
+.auth__image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* CLAVE: La imagen llena el espacio sin deformarse */
+    display: block;
+}
+
+.auth__footer--gestion {
+    margin-top: auto; /* Footer siempre al final */
+    padding-top: 2rem;
+    border-top: 1px solid #f3f4f6;
+    color: #9ca3af;
+    text-align: center;
+}
+
+.auth__message--ok { color: var(--color-success); text-align: center; margin-top: 1rem; }
+.auth__message--error { color: var(--color-danger); text-align: center; margin-top: 1rem; }
+
+/* ========================================= */
+/* 8. RESPONSIVIDAD (MEDIA QUERIES)          */
+/* ========================================= */
+
+@media (max-width: 1024px) {
+    .auth__form--gestion {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    .auth__button--form-action {
+        grid-column: 1 / -1; 
+    }
+    .gestion__grid {
+        grid-template-columns: 1fr; /* Postulación pasa a 1 columna */
+    }
+}
+
+@media (max-width: 768px) {
+    .auth__card {
+        grid-template-columns: 1fr; /* Login pasa a 1 columna (imagen arriba o oculta) */
+        max-width: 450px;
+    }
+    
+    .auth__image-placeholder {
+        display: none; /* Opcional: ocultar imagen en móvil */
+    }
+
+    .auth__card--gestion {
+        padding: 1.5rem;
+        height: auto;
+        min-height: 100vh;
+        width: 100%;
+        border-radius: 0;
+    }
+
+    .header-flex {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .auth__form--gestion {
+        grid-template-columns: 1fr;
+    }
+    
+    .btn-back, .btn-postulaciones {
+        width: 100%;
+        justify-content: center;
+    }
+} /* <--- ¡ESTA LLAVE CIERRA LA RESPONSIVIDAD ANTES DE QUE EMPIECE EL MODAL! */
+
+
+/* ========================================= */
+/* 9. MODAL ESTILO "SWEETALERT" (Pop-up)     */
+/* ========================================= */
+
+/* Fondo oscuro que cubre toda la pantalla */
+.modal-overlay {
+    position: fixed; /* Fijo a la pantalla */
+    inset: 0;        /* Top, Bottom, Left, Right = 0 */
+    background-color: rgba(0, 0, 0, 0.5); /* Oscuro semitransparente */
+    backdrop-filter: blur(4px); /* Desenfoque elegante del fondo */
+    display: none;    /* Oculto por defecto */
+    justify-content: center; /* Centrado Horizontal */
+    align-items: center;     /* Centrado Vertical */
+    z-index: 99999;   /* Encima de todo */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Cuando se activa */
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* La Tarjeta Blanca */
+.modal-card {
+    background: white;
+    width: 100%;
+    max-width: 400px; /* Ancho máximo similar a la imagen de ejemplo */
+    padding: 2.5rem 2rem;
+    border-radius: 1.5rem; /* Bordes muy redondeados */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efecto rebote */
+    position: relative;
+}
+
+.modal-overlay.active .modal-card {
+    transform: scale(1);
+}
+
+/* El Círculo del Ícono (Estilo Imagen Ejemplo) */
+.modal-icon-circle {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem auto; /* Centrado */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    border: 4px solid transparent; /* Se colorea con JS */
+}
+
+/* Títulos y Textos */
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.modal-text {
+    font-size: 0.95rem;
+    color: #6b7280;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+/* Contenedor de Botones */
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.modal-actions .btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    flex: 1; /* Para que ambos botones midan lo mismo */
+}
